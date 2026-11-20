@@ -1,2 +1,26 @@
+# PyCharm
 .idea/
-.idea/
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.class
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Temporary files
+*.log
+
+# Large IMDB dataset
+imdb_reviews/IMDB/DATA/IMDB Dataset.csv
+
+# Generated IMDB data
+imdb_reviews/processed/
+
+# Trained model files
+*.keras
