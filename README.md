@@ -92,18 +92,27 @@ K-Means clustering was applied to active customers to identify customer segments
 The best silhouette score among the tested cluster counts was 0.4769, obtained with K = 3.
 
 ---
+
 ### Telco Data Analysis
+
+The following visualizations summarize customer churn patterns, customer segmentation, and model evaluation.
+
+**1. Customer Churn Analysis**
 
 ![Churn Distribution](docs/images/telco/churn_distribution.png)
 
 ![Churn Rate by Contract](docs/images/telco/churn_rate_by_contract.png)
 
+**2. Customer Segmentation**
+
 ![Customer Clusters](docs/images/telco/customer_clusters.png)
 
 ![K-Means Silhouette](docs/images/telco/kmeans_silhouette.png)
 
+**3. Classification Evaluation**
+
 ![Logistic Regression Confusion Matrix](docs/images/telco/logistic_regression_confusion_matrix.png)
------
+
 ## 2. IMDB Sentiment Analysis
 
 ### 🎯 Project Objective
@@ -155,7 +164,12 @@ Additional experiments investigated:
 - Model performance under different configurations
 
 ---
+
 ### IMDB Sentiment Analysis
+
+The visualizations below illustrate sentiment distribution, review text patterns, and model comparison results.
+
+**1. Sentiment Distribution and Text Analysis**
 
 ![Sentiment Distribution](docs/images/imdb/imdb_sentiment_distribution.png)
 
@@ -163,9 +177,40 @@ Additional experiments investigated:
 
 ![Negative Word Cloud](docs/images/imdb/imdb_negative_wordcloud.png)
 
+**2. Model Comparison and Evaluation**
+
 ![Model Comparison](docs/images/imdb/imdb_model_comparison.png)
 
 ![Confusion Matrices](docs/images/imdb/imdb_confusion_matrices.png)
+
+### Deep Learning Model Performance
+
+The following plots show the training accuracy and loss of the Dense, LSTM, and CNN models.
+
+**CNN**
+
+![CNN Accuracy](docs/images/imdb/cnn_accuracy.png)
+
+![CNN Loss](docs/images/imdb/cnn_loss.png)
+
+**LSTM**
+
+![LSTM Accuracy](docs/images/imdb/lstm_accuracy.png)
+
+![LSTM Loss](docs/images/imdb/lstm_loss.png)
+
+**Dense Neural Network**
+
+![Dense Accuracy](docs/images/imdb/dense_accuracy.png)
+
+![Dense Loss](docs/images/imdb/dense_loss.png)
+
+**Additional Learning Curves**
+
+![Learning Curves Accuracy](docs/images/imdb/imdb_learning_curves_accuracy.png)
+
+![Learning Curves Loss](docs/images/imdb/imdb_learning_curves_loss.png)
+
 
 ### Deep Learning Model Performance
 
