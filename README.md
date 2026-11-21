@@ -92,7 +92,18 @@ K-Means clustering was applied to active customers to identify customer segments
 The best silhouette score among the tested cluster counts was 0.4769, obtained with K = 3.
 
 ---
+### Telco Data Analysis
 
+![Churn Distribution](docs/images/telco/churn_distribution.png)
+
+![Churn Rate by Contract](docs/images/telco/churn_rate_by_contract.png)
+
+![Customer Clusters](docs/images/telco/customer_clusters.png)
+
+![K-Means Silhouette](docs/images/telco/kmeans_silhouette.png)
+
+![Logistic Regression Confusion Matrix](docs/images/telco/logistic_regression_confusion_matrix.png)
+-----
 ## 2. IMDB Sentiment Analysis
 
 ### 🎯 Project Objective
@@ -144,7 +155,36 @@ Additional experiments investigated:
 - Model performance under different configurations
 
 ---
+### IMDB Sentiment Analysis
 
+![Sentiment Distribution](docs/images/imdb/imdb_sentiment_distribution.png)
+
+![Positive Word Cloud](docs/images/imdb/imdb_positive_wordcloud.png)
+
+![Negative Word Cloud](docs/images/imdb/imdb_negative_wordcloud.png)
+
+![Model Comparison](docs/images/imdb/imdb_model_comparison.png)
+
+![Confusion Matrices](docs/images/imdb/imdb_confusion_matrices.png)
+
+### Deep Learning Model Performance
+
+![CNN Accuracy](docs/images/imdb/cnn_accuracy.png)
+
+![CNN Loss](docs/images/imdb/cnn_loss.png)
+
+![LSTM Accuracy](docs/images/imdb/lstm_accuracy.png)
+
+![LSTM Loss](docs/images/imdb/lstm_loss.png)
+
+![Dense Accuracy](docs/images/imdb/dense_accuracy.png)
+
+![Dense Loss](docs/images/imdb/dense_loss.png)
+
+![Learning Curves Accuracy](docs/images/imdb/imdb_learning_curves_accuracy.png)
+
+![Learning Curves Loss](docs/images/imdb/imdb_learning_curves_loss.png)
+-----
 ## 3. MySQL Database Integration
 
 A MySQL database named `ml_capstone` was created to store and analyze Telco customer information.
