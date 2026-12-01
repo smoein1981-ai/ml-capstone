@@ -1,6 +1,12 @@
+
+# ==========================================
+# Telco Customer Churn - KNN Classification
+# ==========================================
+
 # Import libraries
 import pandas as pd
 from pathlib import Path
+
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import (
     accuracy_score,
@@ -10,17 +16,37 @@ from sklearn.metrics import (
     classification_report
 )
 
-# Load processed data
-data_dir = Path("data/telco_churn/processed")
+# Define project paths
+BASE_DIR = Path(__file__).resolve().parent
 
-X_train = pd.read_csv(data_dir / "X_train_encoded.csv")
-X_test = pd.read_csv(data_dir / "X_test_encoded.csv")
+DATA_DIR = BASE_DIR / "data" / "telco_churn" / "processed"
 
-y_train = pd.read_csv(data_dir / "y_train.csv").squeeze()
-y_test = pd.read_csv(data_dir / "y_test.csv").squeeze()
+# Load encoded data
+X_train = pd.read_csv(DATA_DIR / "X_train_encoded.csv")
+X_test = pd.read_csv(DATA_DIR / "X_test_encoded.csv")
+
+y_train = pd.read_csv(DATA_DIR / "y_train.csv").squeeze()
+y_test = pd.read_csv(DATA_DIR / "y_test.csv").squeeze()
+
+# Check data dimensions
+print("Training Data Shape:", X_train.shape)
+print("Testing Data Shape:", X_test.shape)
+
+# Check feature consistency
+if list(X_train.columns) != list(X_test.columns):
+    raise ValueError("Training and testing features do not match!")
+
+# Check number of samples
+if len(X_train) != len(y_train):
+    raise ValueError("Training data and labels have different sizes!")
+
+if len(X_test) != len(y_test):
+    raise ValueError("Testing data and labels have different sizes!")
 
 # Create KNN model
-model = KNeighborsClassifier(n_neighbors=5)
+model = KNeighborsClassifier(
+    n_neighbors=5
+)
 
 # Train model
 model.fit(X_train, y_train)
@@ -29,13 +55,27 @@ model.fit(X_train, y_train)
 y_pred = model.predict(X_test)
 
 # Evaluate model
-print("KNN Results")
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred)
+recall = recall_score(y_test, y_pred)
+f1 = f1_score(y_test, y_pred)
+
+# Display evaluation results
+print("\nKNN Results")
 print("---------------------------")
 
-print("Accuracy:", round(accuracy_score(y_test, y_pred), 4))
-print("Precision:", round(precision_score(y_test, y_pred), 4))
-print("Recall:", round(recall_score(y_test, y_pred), 4))
-print("F1-score:", round(f1_score(y_test, y_pred), 4))
+print("Accuracy:", round(accuracy, 4))
+print("Precision:", round(precision, 4))
+print("Recall:", round(recall, 4))
+print("F1-score:", round(f1, 4))
 
+# Display classification report
 print("\nClassification Report:")
-print(classification_report(y_test, y_pred))
+print(
+    classification_report(
+        y_test,
+        y_pred,
+        labels=[0, 1],
+        target_names=["No Churn", "Churn"]
+    )
+)
