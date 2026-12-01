@@ -1,12 +1,20 @@
+
 # Import libraries
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
+
+# Define project paths
+BASE_DIR = Path(__file__).resolve().parent
+
+DATA_PATH = BASE_DIR / "data" / "telco_churn" / "Telco-Customer-Churn.csv"
+
+FIGURES_DIR = BASE_DIR / "figures"
+FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
 # Load dataset
-df = pd.read_csv(
-    r"D:\ml-capstone\data\telco_churn\Telco-Customer-Churn.csv"
-)
+df = pd.read_csv(DATA_PATH)
 
 # Initial data exploration
 print("Dataset Shape:")
@@ -36,9 +44,11 @@ df["TotalCharges"] = pd.to_numeric(
 
 # Check rows with missing TotalCharges
 print("\nRows with Missing TotalCharges:")
-print(df[df["TotalCharges"].isnull()][
-    ["customerID", "tenure", "MonthlyCharges", "TotalCharges", "Churn"]
-])
+print(
+    df[df["TotalCharges"].isnull()][
+        ["customerID", "tenure", "MonthlyCharges", "TotalCharges", "Churn"]
+    ]
+)
 
 # Fill missing values with zero
 df["TotalCharges"] = df["TotalCharges"].fillna(0)
@@ -55,7 +65,7 @@ sns.countplot(data=df, x="Churn")
 plt.title("Customer Churn Distribution")
 plt.xlabel("Churn")
 plt.ylabel("Number of Customers")
-plt.savefig("figures/churn_distribution.png")
+plt.savefig(FIGURES_DIR / "churn_distribution.png")
 plt.show()
 
 # Monthly Charges Distribution
@@ -64,7 +74,7 @@ sns.histplot(data=df, x="MonthlyCharges", kde=True)
 plt.title("Monthly Charges Distribution")
 plt.xlabel("Monthly Charges")
 plt.ylabel("Frequency")
-plt.savefig("figures/monthly_charges.png")
+plt.savefig(FIGURES_DIR / "monthly_charges.png")
 plt.show()
 
 # Churn by Contract Type
@@ -73,7 +83,7 @@ sns.countplot(data=df, x="Contract", hue="Churn")
 plt.title("Customer Churn by Contract Type")
 plt.xlabel("Contract Type")
 plt.ylabel("Number of Customers")
-plt.savefig("figures/churn_by_contract.png")
+plt.savefig(FIGURES_DIR / "churn_by_contract.png")
 plt.show()
 
 # Churn Rate by Contract Type
@@ -89,7 +99,7 @@ sns.barplot(x=churn_rate.index, y=churn_rate.values)
 plt.title("Churn Rate by Contract Type")
 plt.xlabel("Contract Type")
 plt.ylabel("Churn Rate (%)")
-plt.savefig("figures/churn_rate_by_contract.png")
+plt.savefig(FIGURES_DIR / "churn_rate_by_contract.png")
 plt.show()
 
 # Churn Rate by Tenure Group
@@ -113,5 +123,5 @@ sns.barplot(x=tenure_churn.index, y=tenure_churn.values)
 plt.title("Churn Rate by Tenure Group")
 plt.xlabel("Tenure (Months)")
 plt.ylabel("Churn Rate (%)")
-plt.savefig("figures/churn_rate_by_tenure.png")
+plt.savefig(FIGURES_DIR / "churn_rate_by_tenure.png")
 plt.show()
