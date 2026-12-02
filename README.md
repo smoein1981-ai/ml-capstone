@@ -2,7 +2,7 @@
 
 ### End-to-End Machine Learning, Deep Learning, NLP, and Data Analytics Portfolio
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.x-blue?logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn&logoColor=white](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow&logoColor=white](https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/MySQL-Database-blue?logo=mysql&logoColor=white](https://img.shields.io/badge/MySQL-Database-blue?logo=mysql\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Status-Completed-success](https://img.shields.io/badge/Status-Completed-success)" /> \</p>
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white) ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-Database-blue?logo=mysql&logoColor=white) ![Status](https://img.shields.io/badge/Status-Completed-success)
 
 ---
 
@@ -38,12 +38,12 @@ Analyze customer information, identify patterns associated with customer churn, 
 
 ### Dataset Overview
 
-| Description      |                 Value |
-| ---------------- | --------------------: |
-| Original Records |                 7,043 |
-| Input Features   |                    20 |
-| Target Variable  |                 Churn |
-| Target Type      | Binary Classification |
+| Description | Value |
+|---|---:|
+| Original Records | 7,043 |
+| Input Features | 20 |
+| Target Variable | Churn |
+| Target Type | Binary Classification |
 
 ### Data Preprocessing
 
@@ -63,12 +63,12 @@ Four classification algorithms were implemented and evaluated:
 
 ### Classification Results
 
-| Model               | Accuracy | Precision | Recall | F1-score |
-| ------------------- | -------: | --------: | -----: | -------: |
-| Logistic Regression |   0.8055 |    0.6572 | 0.5588 |   0.6040 |
-| KNN                 |   0.7637 |    0.5527 | 0.5749 |   0.5636 |
-| SGD Classifier      |   0.7850 |    0.6360 | 0.4439 |   0.5228 |
-| Neural Network      |   0.7885 |    0.5979 | 0.6203 |   0.6089 |
+| Model | Accuracy | Precision | Recall | F1-score |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 0.8055 | 0.6572 | 0.5588 | 0.6040 |
+| KNN | 0.7637 | 0.5527 | 0.5749 | 0.5636 |
+| SGD Classifier | 0.7850 | 0.6360 | 0.4439 | 0.5228 |
+| Neural Network | 0.7885 | 0.5979 | 0.6203 | 0.6089 |
 
 **Best Overall Model: Logistic Regression**
 
@@ -78,10 +78,10 @@ Logistic Regression achieved the highest accuracy (0.8055), while the Neural Net
 
 K-Means clustering was applied to active customers to identify customer segments.
 
-| Metric                | Result |
-| --------------------- | -----: |
-| Active Customers      |  5,174 |
-| Selected Clusters     |      3 |
+| Metric | Result |
+|---|---:|
+| Active Customers | 5,174 |
+| Selected Clusters | 3 |
 | Best Silhouette Score | 0.4769 |
 
 The best silhouette score among the tested cluster counts was 0.4769, obtained with K = 3.
@@ -96,20 +96,16 @@ The following visualizations summarize customer churn patterns, customer segment
 
 ![Churn Rate by Contract](docs/images/telco/churn_rate_by_contract.png)
 
-
-
 **Customer Segmentation**
-
 
 ![Customer Clusters](docs/images/telco/customer_clusters.png)
 
 ![K-Means Silhouette Score](docs/images/telco/kmeans_silhouette.png)
 
-
 **Classification Evaluation**
 
-
 ![Logistic Regression Confusion Matrix](docs/images/telco/logistic_regression_confusion_matrix.png)
+
 ---
 
 ## 2. IMDB Sentiment Analysis
@@ -120,12 +116,12 @@ Develop deep learning models to classify movie reviews as positive or negative u
 
 ### Dataset Overview
 
-| Description       |               Value |
-| ----------------- | ------------------: |
-| Original Records  |              50,000 |
-| Final Records     |              49,582 |
+| Description | Value |
+|---|---:|
+| Original Records | 50,000 |
+| Final Records | 49,582 |
 | Sentiment Classes | Positive / Negative |
-| Duplicate Reviews |             Removed |
+| Duplicate Reviews | Removed |
 
 ### Data Preprocessing
 
@@ -146,10 +142,10 @@ Three neural network architectures were implemented and compared:
 ### Model Comparison
 
 | Model | Accuracy | Precision | Recall | F1-score |
-| ----- | -------: | --------: | -----: | -------: |
-| Dense |   0.8715 |    0.8814 | 0.8598 |   0.8704 |
-| LSTM  |   0.8721 |    0.8551 | 0.8973 |   0.8757 |
-| CNN   |   0.8937 |    0.8955 | 0.8923 |   0.8939 |
+|---|---:|---:|---:|---:|
+| Dense | 0.8715 | 0.8814 | 0.8598 | 0.8704 |
+| LSTM | 0.8721 | 0.8551 | 0.8973 | 0.8757 |
+| CNN | 0.8937 | 0.8955 | 0.8923 | 0.8939 |
 
 **Best Overall Model: 1D CNN**
 
@@ -170,15 +166,11 @@ The following visualizations illustrate sentiment distribution and review text p
 
 **Sentiment Distribution and Text Analysis**
 
-
-
 ![IMDB Sentiment Distribution](docs/images/imdb/imdb_sentiment_distribution.png)
 
 ![Positive Reviews Word Cloud](docs/images/imdb/imdb_positive_wordcloud.png)
 
 ![Negative Reviews Word Cloud](docs/images/imdb/imdb_negative_wordcloud.png)
-
-
 
 ### Model Comparison and Evaluation
 
@@ -186,47 +178,33 @@ The following visualizations illustrate sentiment distribution and review text p
 
 ![IMDB Confusion Matrices](imdb_reviews/results/imdb_confusion_matrices.png)
 
-
-
 ### Deep Learning Model Performance
 
 The following plots show the training accuracy and loss of the Dense, LSTM, and CNN models.
+
+**CNN**
+
 ![CNN Accuracy](docs/images/imdb/cnn_accuracy.png)
 
 ![CNN Loss](docs/images/imdb/cnn_loss.png)
+
+**LSTM**
 
 ![LSTM Accuracy](docs/images/imdb/lstm_accuracy.png)
 
 ![LSTM Loss](docs/images/imdb/lstm_loss.png)
 
+**Dense Neural Network**
+
 ![Dense Accuracy](docs/images/imdb/dense_accuracy.png)
 
 ![Dense Loss](docs/images/imdb/dense_loss.png)
-**CNN**
-
-
-
-
-
-**LSTM**
-
-
-
-
-
-**Dense Neural Network**
-
-
-
-
 
 ### Additional Learning Curves
 
 ![IMDB Learning Curves Accuracy](imdb_reviews/results/imdb_learning_curves_accuracy.png)
 
 ![IMDB Learning Curves Loss](imdb_reviews/results/imdb_learning_curves_loss.png)
-
-
 
 ---
 
@@ -236,12 +214,12 @@ A MySQL database named `ml_capstone` was created to store and analyze Telco cust
 
 ### Database Overview
 
-| Description   |                   Value |
-| ------------- | ----------------------: |
-| Database Name |           `ml_capstone` |
-| Main Table    | `telco_customers_final` |
-| Records       |                   7,043 |
-| Columns       |                      21 |
+| Description | Value |
+|---|---:|
+| Database Name | `ml_capstone` |
+| Main Table | `telco_customers_final` |
+| Records | 7,043 |
+| Columns | 21 |
 
 ### SQL Analysis
 
@@ -401,10 +379,10 @@ For MySQL-related scripts, make sure that:
 
 ## 7. Key Results
 
-| Project        | Best Model          | Accuracy | F1-score |
-| -------------- | ------------------- | -------: | -------: |
-| Telco Churn    | Logistic Regression |   0.8055 |   0.6040 |
-| IMDB Sentiment | CNN                 |   0.8937 |   0.8939 |
+| Project | Best Model | Accuracy | F1-score |
+|---|---|---:|---:|
+| Telco Churn | Logistic Regression | 0.8055 | 0.6040 |
+| IMDB Sentiment | CNN | 0.8937 | 0.8939 |
 
 The results demonstrate the application and comparison of multiple machine learning and deep learning approaches across two different prediction tasks.
 
@@ -429,9 +407,6 @@ The project provides practical experience in applying machine learning and data 
 
 ---
 
-\<p align="center">
-&#x20; \*\*Machine Learning Capstone Project\*\*
+**Machine Learning Capstone Project**
 
 *Learning, Experimenting, Analyzing, and Building with AI.*
-
-\</p>
