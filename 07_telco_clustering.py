@@ -1,7 +1,12 @@
 
+# ==========================================
+# Telco Customer Churn - K-Means Clustering
+# ==========================================
+
 # Import libraries
 import pandas as pd
 import matplotlib.pyplot as plt
+
 from pathlib import Path
 
 from sklearn.preprocessing import StandardScaler
@@ -9,22 +14,27 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 
-# Create directories
-data_dir = Path("data/telco_churn/processed")
-figures_dir = Path("figures")
+# Define project paths
+BASE_DIR = Path(__file__).resolve().parent
 
-data_dir.mkdir(parents=True, exist_ok=True)
-figures_dir.mkdir(parents=True, exist_ok=True)
+DATA_PATH = BASE_DIR / "data" / "telco_churn" / "Telco-Customer-Churn.csv"
+DATA_DIR = BASE_DIR / "data" / "telco_churn" / "processed"
+FIGURES_DIR = BASE_DIR / "figures"
+
+# Create output directories
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
 
 # 1. Load original dataset
-df = pd.read_csv(
-    r"data/telco_churn/Telco-Customer-Churn.csv"
-)
+df = pd.read_csv(DATA_PATH)
+
+print("Original Dataset Shape:", df.shape)
 
 # Convert TotalCharges to numeric
 df["TotalCharges"] = pd.to_numeric(
-    df["TotalCharges"], errors="coerce"
+    df["TotalCharges"],
+    errors="coerce"
 )
 
 # Fill missing values
@@ -36,6 +46,7 @@ active_customers = df[
     df["Churn"] == "No"
 ].copy()
 
+# Define clustering features
 features = [
     "SeniorCitizen",
     "tenure",
@@ -45,14 +56,22 @@ features = [
 
 X = active_customers[features]
 
+# Check active customers
+if active_customers.empty:
+    raise ValueError("No active customers found!")
+
+if X.isnull().sum().sum() > 0:
+    raise ValueError("Clustering data contains missing values!")
+
+# Save active customers dataset
 active_customers[
     ["customerID"] + features
 ].to_csv(
-    data_dir / "active_customers.csv",
+    DATA_DIR / "active_customers.csv",
     index=False
 )
 
-print("Active Customers Dataset")
+print("\nActive Customers Dataset")
 print("------------------------")
 print("Number of active customers:", len(active_customers))
 print("Number of features:", len(features))
@@ -61,6 +80,7 @@ print("Dataset Shape:", X.shape)
 
 # 3. Standardize data
 scaler = StandardScaler()
+
 X_scaled = scaler.fit_transform(X)
 
 X_scaled_df = pd.DataFrame(
@@ -68,8 +88,9 @@ X_scaled_df = pd.DataFrame(
     columns=features
 )
 
+# Save standardized data
 X_scaled_df.to_csv(
-    data_dir / "active_customers_scaled.csv",
+    DATA_DIR / "active_customers_scaled.csv",
     index=False
 )
 
@@ -80,7 +101,8 @@ print("Scaled Data Shape:", X_scaled.shape)
 # 4. Find the optimal number of clusters
 inertia_values = []
 silhouette_values = []
-k_values = range(2, 11)
+
+k_values = list(range(2, 11))
 
 print("\nElbow and Silhouette Results")
 print("----------------------------")
@@ -98,7 +120,8 @@ for k in k_values:
     inertia_values.append(model.inertia_)
 
     score = silhouette_score(
-        X_scaled, labels
+        X_scaled,
+        labels
     )
 
     silhouette_values.append(score)
@@ -114,7 +137,7 @@ for k in k_values:
 plt.figure(figsize=(8, 5))
 
 plt.plot(
-    list(k_values),
+    k_values,
     inertia_values,
     marker="o"
 )
@@ -122,21 +145,24 @@ plt.plot(
 plt.title("Elbow Method")
 plt.xlabel("Number of Clusters (K)")
 plt.ylabel("Inertia")
-plt.xticks(list(k_values))
+plt.xticks(k_values)
 plt.grid(alpha=0.3)
 
 plt.savefig(
-    figures_dir / "kmeans_elbow.png"
+    FIGURES_DIR / "kmeans_elbow.png",
+    dpi=300,
+    bbox_inches="tight"
 )
 
 plt.show()
+plt.close()
 
 
 # 6. Plot Silhouette Score
 plt.figure(figsize=(8, 5))
 
 plt.plot(
-    list(k_values),
+    k_values,
     silhouette_values,
     marker="o"
 )
@@ -144,26 +170,35 @@ plt.plot(
 plt.title("Silhouette Score")
 plt.xlabel("Number of Clusters (K)")
 plt.ylabel("Silhouette Score")
-plt.xticks(list(k_values))
+plt.xticks(k_values)
 plt.grid(alpha=0.3)
 
 plt.savefig(
-    figures_dir / "kmeans_silhouette.png"
+    FIGURES_DIR / "kmeans_silhouette.png",
+    dpi=300,
+    bbox_inches="tight"
 )
 
 plt.show()
+plt.close()
 
 
-best_k = list(k_values)[
+# Select the best K based on Silhouette Score
+best_k = k_values[
     silhouette_values.index(max(silhouette_values))
 ]
 
-print("\nBest K based on Silhouette Score:", best_k)
+best_silhouette = max(silhouette_values)
+
+print("\nOptimal Clustering Results")
+print("--------------------------")
+print("Best K:", best_k)
+print("Best Silhouette Score:", round(best_silhouette, 4))
 
 
-# 7. Apply K-Means with 3 clusters
+# 7. Apply final K-Means model
 kmeans = KMeans(
-    n_clusters=3,
+    n_clusters=best_k,
     random_state=42,
     n_init=10
 )
@@ -172,17 +207,23 @@ clusters = kmeans.fit_predict(X_scaled)
 
 active_customers["Cluster"] = clusters
 
+# Save clustering results
 active_customers.to_csv(
-    data_dir / "active_customers_clusters.csv",
+    DATA_DIR / "active_customers_clusters.csv",
     index=False
 )
 
+
+# Display clustering results
 print("\nK-Means Clustering Results")
 print("--------------------------")
 
 print("\nNumber of customers in each cluster:")
+
 print(
-    active_customers["Cluster"].value_counts().sort_index()
+    active_customers["Cluster"]
+    .value_counts()
+    .sort_index()
 )
 
 
@@ -203,8 +244,9 @@ summary["Senior_Citizen_Percentage"] = (
 print("\nCluster Average Values:")
 print(summary.round(2))
 
+# Save cluster summary
 summary.to_csv(
-    data_dir / "cluster_summary.csv"
+    DATA_DIR / "cluster_summary.csv"
 )
 
 
@@ -231,10 +273,13 @@ plt.legend()
 plt.grid(alpha=0.3)
 
 plt.savefig(
-    figures_dir / "customer_clusters.png"
+    FIGURES_DIR / "customer_clusters.png",
+    dpi=300,
+    bbox_inches="tight"
 )
 
 plt.show()
+plt.close()
 
 
 # 10. Finish
