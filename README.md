@@ -1,61 +1,56 @@
-# 🧠 Machine Learning Capstone Project
+# Machine Learning Capstone Project
 
-### End-to-End Machine Learning, Deep Learning & Data Analytics Portfolio
+### End-to-End Machine Learning, Deep Learning, NLP, and Data Analytics Portfolio
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn&logoColor=white" />
-  <img src="https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow&logoColor=white" />
-  <img src="https://img.shields.io/badge/MySQL-Database-blue?logo=mysql&logoColor=white" />
-  <img src="https://img.shields.io/badge/Status-Completed-success" />
-</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.x-blue?logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn&logoColor=white](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow&logoColor=white](https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/MySQL-Database-blue?logo=mysql&logoColor=white](https://img.shields.io/badge/MySQL-Database-blue?logo=mysql\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Status-Completed-success](https://img.shields.io/badge/Status-Completed-success)" /> \</p>
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
-This repository contains a comprehensive Machine Learning Capstone Project covering data analysis, traditional machine learning, deep learning, customer segmentation, and database integration.
+This repository presents an end-to-end Machine Learning Capstone Project covering data analysis, data preprocessing, traditional machine learning, deep learning, natural language processing, customer segmentation, and database integration.
 
 The project focuses on two real-world datasets:
 
-1. **Telco Customer Churn Prediction** – Analyzing customer behavior and predicting customer churn.
-2. **IMDB Movie Review Sentiment Analysis** – Applying Natural Language Processing and deep learning techniques to classify movie reviews.
+1. **Telco Customer Churn Prediction** – Analyzing customer behavior, identifying churn patterns, and comparing classification algorithms.
+2. **IMDB Movie Review Sentiment Analysis** – Applying natural language processing and deep learning models to classify movie reviews as positive or negative.
 
 The project also includes MySQL database integration, SQL-based business analysis, model evaluation, and experimental comparisons.
 
-## 📚 Table of Contents
+## Table of Contents
 
-- [Telco Customer Churn](#1-telco-customer-churn)
-- [IMDB Sentiment Analysis](#2-imdb-sentiment-analysis)
-- [MySQL Database Integration](#3-mysql-database-integration)
-- [Project Structure](#4-project-structure)
-- [Technologies](#5-technologies)
-- [Installation and Usage](#6-installation-and-usage)
-- [Key Results](#7-key-results)
-- [Conclusion](#8-conclusion)
+- [1. Telco Customer Churn](#1-telco-customer-churn)
+- [2. IMDB Sentiment Analysis](#2-imdb-sentiment-analysis)
+- [3. MySQL Database Integration](#3-mysql-database-integration)
+- [4. Project Structure](#4-project-structure)
+- [5. Technologies](#5-technologies)
+- [6. Installation and Usage](#6-installation-and-usage)
+- [7. Key Results](#7-key-results)
+- [8. Conclusion](#8-conclusion)
 
 ---
 
 ## 1. Telco Customer Churn
 
-### 🎯 Project Objective
+### Project Objective
 
 Analyze customer information, identify patterns associated with customer churn, and compare different classification algorithms to predict whether a customer is likely to leave the service.
 
 ### Dataset Overview
 
-| Description | Value |
-|---|---:|
-| Original Records | 7,043 |
-| Input Features | 20 |
-| Target Variable | Churn |
-| Target Type | Binary Classification |
+| Description      |                 Value |
+| ---------------- | --------------------: |
+| Original Records |                 7,043 |
+| Input Features   |                    20 |
+| Target Variable  |                 Churn |
+| Target Type      | Binary Classification |
 
 ### Data Preprocessing
 
 - Handled missing values in `TotalCharges`.
 - Excluded `CustomerID` from model training.
-- Prepared customer features for machine learning algorithms.
+- Prepared numerical and categorical features.
+- Applied feature encoding and data preparation for machine learning algorithms.
 
 ### Machine Learning Models
 
@@ -66,73 +61,79 @@ Four classification algorithms were implemented and evaluated:
 - Stochastic Gradient Descent (SGD) Classifier
 - Neural Network using TensorFlow/Keras
 
-### 📊 Classification Results
+### Classification Results
 
-| Model | Accuracy | Precision | Recall | F1-score |
-|---|---:|---:|---:|---:|
-| Logistic Regression | 0.8055 | 0.6572 | 0.5588 | 0.6040 |
-| KNN | 0.7637 | 0.5527 | 0.5749 | 0.5636 |
-| SGD Classifier | 0.7850 | 0.6360 | 0.4439 | 0.5228 |
-| Neural Network | 0.7892 | 0.6323 | 0.4920 | 0.5534 |
+| Model               | Accuracy | Precision | Recall | F1-score |
+| ------------------- | -------: | --------: | -----: | -------: |
+| Logistic Regression |   0.8055 |    0.6572 | 0.5588 |   0.6040 |
+| KNN                 |   0.7637 |    0.5527 | 0.5749 |   0.5636 |
+| SGD Classifier      |   0.7850 |    0.6360 | 0.4439 |   0.5228 |
+| Neural Network      |   0.7885 |    0.5979 | 0.6203 |   0.6089 |
 
 **Best Overall Model: Logistic Regression**
 
-Logistic Regression achieved the highest accuracy (0.8055) and F1-score (0.6040) among the four evaluated models.
+Logistic Regression achieved the highest accuracy (0.8055), while the Neural Network achieved the highest F1-score (0.6089) among the four evaluated models.
 
-### 👥 Customer Segmentation
+### Customer Segmentation
 
 K-Means clustering was applied to active customers to identify customer segments.
 
-| Metric | Result |
-|---|---:|
-| Active Customers | 5,174 |
-| Selected Clusters | 3 |
+| Metric                | Result |
+| --------------------- | -----: |
+| Active Customers      |  5,174 |
+| Selected Clusters     |      3 |
 | Best Silhouette Score | 0.4769 |
 
 The best silhouette score among the tested cluster counts was 0.4769, obtained with K = 3.
 
----
-
-### Telco Data Analysis
+### Telco Data Analysis and Visualizations
 
 The following visualizations summarize customer churn patterns, customer segmentation, and model evaluation.
 
-**1. Customer Churn Analysis**
+**Customer Churn Analysis**
 
 ![Churn Distribution](docs/images/telco/churn_distribution.png)
 
 ![Churn Rate by Contract](docs/images/telco/churn_rate_by_contract.png)
 
-**2. Customer Segmentation**
+
+
+**Customer Segmentation**
+
 
 ![Customer Clusters](docs/images/telco/customer_clusters.png)
 
-![K-Means Silhouette](docs/images/telco/kmeans_silhouette.png)
+![K-Means Silhouette Score](docs/images/telco/kmeans_silhouette.png)
 
-**3. Classification Evaluation**
+
+**Classification Evaluation**
+
 
 ![Logistic Regression Confusion Matrix](docs/images/telco/logistic_regression_confusion_matrix.png)
+---
 
 ## 2. IMDB Sentiment Analysis
 
-### 🎯 Project Objective
+### Project Objective
 
 Develop deep learning models to classify movie reviews as positive or negative using the IMDB movie review dataset.
 
 ### Dataset Overview
 
-| Description | Value |
-|---|---:|
-| Original Records | 50,000 |
-| Final Records | 49,582 |
+| Description       |               Value |
+| ----------------- | ------------------: |
+| Original Records  |              50,000 |
+| Final Records     |              49,582 |
 | Sentiment Classes | Positive / Negative |
-| Removed Duplicates | Yes |
+| Duplicate Reviews |             Removed |
 
 ### Data Preprocessing
 
 - Removed duplicate reviews.
 - Prepared text data for model training.
-- Applied text preprocessing and sequence preparation.
+- Applied text preprocessing and tokenization.
+- Converted text into numerical sequences.
+- Prepared training and testing datasets.
 
 ### Deep Learning Models
 
@@ -142,13 +143,13 @@ Three neural network architectures were implemented and compared:
 - Long Short-Term Memory (LSTM)
 - One-Dimensional Convolutional Neural Network (1D CNN)
 
-### 📊 Model Comparison
+### Model Comparison
 
 | Model | Accuracy | Precision | Recall | F1-score |
-|---|---:|---:|---:|---:|
-| Dense | 0.8715 | 0.8814 | 0.8598 | 0.8704 |
-| LSTM | 0.8721 | 0.8551 | 0.8973 | 0.8757 |
-| CNN | 0.8937 | 0.8955 | 0.8923 | 0.8939 |
+| ----- | -------: | --------: | -----: | -------: |
+| Dense |   0.8715 |    0.8814 | 0.8598 |   0.8704 |
+| LSTM  |   0.8721 |    0.8551 | 0.8973 |   0.8757 |
+| CNN   |   0.8937 |    0.8955 | 0.8923 |   0.8939 |
 
 **Best Overall Model: 1D CNN**
 
@@ -163,85 +164,84 @@ Additional experiments investigated:
 - Padding lengths
 - Model performance under different configurations
 
----
+### IMDB Sentiment Analysis Visualizations
 
-### IMDB Sentiment Analysis
+The following visualizations illustrate sentiment distribution and review text patterns.
 
-The visualizations below illustrate sentiment distribution, review text patterns, and model comparison results.
+**Sentiment Distribution and Text Analysis**
 
-**1. Sentiment Distribution and Text Analysis**
 
-![Sentiment Distribution](docs/images/imdb/imdb_sentiment_distribution.png)
 
-![Positive Word Cloud](docs/images/imdb/imdb_positive_wordcloud.png)
+![IMDB Sentiment Distribution](docs/images/imdb/imdb_sentiment_distribution.png)
 
-![Negative Word Cloud](docs/images/imdb/imdb_negative_wordcloud.png)
+![Positive Reviews Word Cloud](docs/images/imdb/imdb_positive_wordcloud.png)
 
-**2. Model Comparison and Evaluation**
+![Negative Reviews Word Cloud](docs/images/imdb/imdb_negative_wordcloud.png)
 
-![Model Comparison](docs/images/imdb/imdb_model_comparison.png)
 
-![Confusion Matrices](docs/images/imdb/imdb_confusion_matrices.png)
+
+### Model Comparison and Evaluation
+
+![IMDB Model Comparison](imdb_reviews/results/imdb_model_comparison.png)
+
+![IMDB Confusion Matrices](imdb_reviews/results/imdb_confusion_matrices.png)
+
+
 
 ### Deep Learning Model Performance
 
 The following plots show the training accuracy and loss of the Dense, LSTM, and CNN models.
-
-**CNN**
-
 ![CNN Accuracy](docs/images/imdb/cnn_accuracy.png)
 
 ![CNN Loss](docs/images/imdb/cnn_loss.png)
+
+![LSTM Accuracy](docs/images/imdb/lstm_accuracy.png)
+
+![LSTM Loss](docs/images/imdb/lstm_loss.png)
+
+![Dense Accuracy](docs/images/imdb/dense_accuracy.png)
+
+![Dense Loss](docs/images/imdb/dense_loss.png)
+**CNN**
+
+
+
+
 
 **LSTM**
 
-![LSTM Accuracy](docs/images/imdb/lstm_accuracy.png)
 
-![LSTM Loss](docs/images/imdb/lstm_loss.png)
+
+
 
 **Dense Neural Network**
 
-![Dense Accuracy](docs/images/imdb/dense_accuracy.png)
-
-![Dense Loss](docs/images/imdb/dense_loss.png)
-
-**Additional Learning Curves**
-
-![Learning Curves Accuracy](docs/images/imdb/imdb_learning_curves_accuracy.png)
-
-![Learning Curves Loss](docs/images/imdb/imdb_learning_curves_loss.png)
 
 
-### Deep Learning Model Performance
 
-![CNN Accuracy](docs/images/imdb/cnn_accuracy.png)
 
-![CNN Loss](docs/images/imdb/cnn_loss.png)
+### Additional Learning Curves
 
-![LSTM Accuracy](docs/images/imdb/lstm_accuracy.png)
+![IMDB Learning Curves Accuracy](imdb_reviews/results/imdb_learning_curves_accuracy.png)
 
-![LSTM Loss](docs/images/imdb/lstm_loss.png)
+![IMDB Learning Curves Loss](imdb_reviews/results/imdb_learning_curves_loss.png)
 
-![Dense Accuracy](docs/images/imdb/dense_accuracy.png)
 
-![Dense Loss](docs/images/imdb/dense_loss.png)
 
-![Learning Curves Accuracy](docs/images/imdb/imdb_learning_curves_accuracy.png)
+---
 
-![Learning Curves Loss](docs/images/imdb/imdb_learning_curves_loss.png)
------
 ## 3. MySQL Database Integration
 
 A MySQL database named `ml_capstone` was created to store and analyze Telco customer information.
 
 ### Database Overview
 
-| Description | Value |
-|---|---:|
-| Database Name | `ml_capstone` |
-| Main Table | `telco_customers_final` |
-| Records | 7,043 |
-| Columns | 21 |
+| Description   |                   Value |
+| ------------- | ----------------------: |
+| Database Name |           `ml_capstone` |
+| Main Table    | `telco_customers_final` |
+| Records       |                   7,043 |
+| Columns       |                      21 |
 
 ### SQL Analysis
 
@@ -255,11 +255,15 @@ SQL queries were developed to investigate:
 
 ### Python and MySQL Integration
 
-Python was connected to MySQL using `mysql.connector`.
+Python was connected to MySQL using SQLAlchemy and the MySQL Connector/Python driver.
 
-The retrieved data was loaded into Pandas for additional analysis and exploration.
+The data was retrieved from the `telco_customers_final` table and loaded into a Pandas DataFrame for further analysis.
 
-Detailed analysis is available in:
+A dedicated read-only database user was used to retrieve the data, and the password was requested securely at runtime.
+
+The final dataset was verified to contain 7,043 records, 21 columns, and no missing values.
+
+Detailed SQL queries, results, and analysis are available in:
 
 `reports/mysql_analysis.md`
 
@@ -273,9 +277,25 @@ ml-capstone/
 ├── data/
 │   └── telco_churn/
 │
+├── docs/
+│   └── images/
+│       ├── telco/
+│       └── imdb/
+│
 ├── figures/
 │
 ├── imdb_reviews/
+│   ├── results/
+│   ├── 01_imdb_eda.py
+│   ├── 02_imdb_text_analysis.py
+│   ├── 03_imdb_preprocessing.py
+│   ├── 04_imdb_tokenization.py
+│   ├── 05_imdb_dense_model.py
+│   ├── 06_imdb_lstm_model.py
+│   ├── 07_imdb_cnn_model.py
+│   ├── 08_imdb_model_comparison.py
+│   ├── 09_imdb_parameter_experiments.py
+│   └── 10_imdb_learning_curves.py
 │
 ├── reports/
 │   └── mysql_analysis.md
@@ -296,8 +316,6 @@ ml-capstone/
 ├── .gitignore
 └── README.md
 ```
-
-*Note: The IMDB scripts and additional experiment files are located inside the `imdb_reviews/` directory.*
 
 ---
 
@@ -321,7 +339,8 @@ ml-capstone/
 
 - MySQL
 - SQL
-- MySQL Connector for Python
+- SQLAlchemy
+- MySQL Connector/Python
 
 ### Development Tools
 
@@ -355,7 +374,7 @@ python -m venv .venv
 
 Windows:
 
-```bash
+```powershell
 .venv\Scripts\activate
 ```
 
@@ -374,6 +393,7 @@ For MySQL-related scripts, make sure that:
 - MySQL Server is installed and running.
 - The `ml_capstone` database is available.
 - Database connection settings are configured locally.
+- Required database permissions are configured.
 
 **Important:** Do not commit database passwords or other sensitive credentials to GitHub.
 
@@ -381,10 +401,10 @@ For MySQL-related scripts, make sure that:
 
 ## 7. Key Results
 
-| Project | Best Model | Accuracy | F1-score |
-|---|---|---:|---:|
-| Telco Churn | Logistic Regression | 0.8055 | 0.6040 |
-| IMDB Sentiment | CNN | 0.8937 | 0.8939 |
+| Project        | Best Model          | Accuracy | F1-score |
+| -------------- | ------------------- | -------: | -------: |
+| Telco Churn    | Logistic Regression |   0.8055 |   0.6040 |
+| IMDB Sentiment | CNN                 |   0.8937 |   0.8939 |
 
 The results demonstrate the application and comparison of multiple machine learning and deep learning approaches across two different prediction tasks.
 
@@ -409,8 +429,9 @@ The project provides practical experience in applying machine learning and data 
 
 ---
 
-<p align="center">
-  **Machine Learning Capstone Project**
-  
-  *Learning, Experimenting, Analyzing, and Building with AI.*
-</p>
+\<p align="center">
+&#x20; \*\*Machine Learning Capstone Project\*\*
+
+*Learning, Experimenting, Analyzing, and Building with AI.*
+
+\</p>
